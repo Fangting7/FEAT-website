@@ -1,0 +1,463 @@
+/* 基础布局 */
+:root { --maxw: 980px; }
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  color: #111;
+}
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* 标题与导航 */
+.title {
+  margin: 24px 0 8px;
+  font-size: clamp(24px, 3.6vw, 34px);
+  line-height: 1.25;
+}
+.nav {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.nav a {
+  text-decoration: none;
+  color: #0a66c2;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.nav a:hover { background: #eaf3ff; }
+
+h2 { margin: 8px 0 10px; font-size: 22px; }
+
+/* 人员列表 */
+.people { padding-left: 18px; }
+.people li { margin: 6px 0; }
+
+/* 按钮与图片查看器 */
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 14px; }
+button {
+  padding: 10px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  background: #f6f7f8;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+}
+button:hover { background: #eee; }
+.galleryBtn.active { background: #e6f4ff; border-color: #9cc5ff; }
+
+.viewer { margin-top: 8px; }
+.viewer img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.hidden { display: none; }
+
+.subtle {
+  color: #555;
+  margin: 0 0 6px;
+  font-size: 14px;      /* 全站统一变小 */
+  line-height: 1.4;
+}
+
+.hint { color: #666; font-size: 13px; }
+
+.footer { border-top: 1px solid #eee; margin-top: 20px; }
+
+.section-title { margin: 6px 0 8px; font-size: 22px; }
+.desc { color: #222; margin: 6px 0 12px; }
+.desc-long summary { cursor: pointer; color: #0a66c2; margin: 6px 0; }
+.viz-header { display: flex; align-items: baseline; gap: 14px; margin: 12px 0 6px; }
+.viz-header h3 { margin: 0; font-size: 18px; }
+.caption { color: #444; font-size: 14px; margin-top: 6px; }
+
+/* Full-bleed hero banner */
+.hero { position: relative; }
+.hero img {
+  width: 100%;
+  height: 42vh;           /* 控制高度：手机≈屏幕 40% */
+  min-height: 220px;
+  max-height: 520px;
+  object-fit: cover;      /* 居中裁切更好看 */
+  display: block;
+}
+
+
+.system-diagram { width:100%; height:auto; }
+.node rect { filter: drop-shadow(0 6px 14px rgba(0,0,0,.08)); }
+.node-demand  { fill:#E8F0FF; stroke:#B9D0FF; }
+.node-routing { fill:#EAF9F0; stroke:#BDEAD1; }
+.node-charging{ fill:#FFF4E5; stroke:#FFD7A8; }
+.node-title { font-size:18px; font-weight:700; fill:#1a1a1a; }
+.node-sub   { font-size:14px; fill:#555; }
+
+.edge { stroke:#6A8FD7; stroke-width:3; fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; }
+.edge.gray { stroke:#9aa3ad; }
+.edge.dash { stroke-dasharray:6 6; }
+
+/* 水平标签：加白描边提高清晰度，不再沿曲线旋转 */
+.edge-label {
+  font-size: 14px;
+  fill:#333;
+  paint-order: stroke;
+  stroke:#fff;
+  stroke-width:4px;
+  pointer-events:none;
+}
+.edge-label.gray { fill:#555; }
+
+
+.module-title {
+  font-size: 20px;        /* 可调 */
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+.viz-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+
+/* 固定示意图卡片 */
+.map-card { margin: 10px 0 16px; }
+.map-card img {
+  width: 60%;
+  display: block;
+  margin: 0 auto;           /* 居中关键 */
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+  cursor: zoom-in; /* 提示可点击查看大图 */
+}
+.map-card .caption {
+  color: #444;
+  font-size: 13px;
+  margin-top: 6px;
+  text-align: center;
+  margin: 6px auto 0;
+}
+
+
+.nav { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+.nav a { text-decoration:none; color:#0a66c2; padding:6px 10px; border-radius:6px; }
+.nav a:hover { background:#eaf3ff; }
+
+.menu-group { position:relative; }
+.menu-toggle { display:inline-block; }
+.submenu {
+  display:none; position:absolute; top:100%; left:0;
+  background:#fff; border:1px solid #eee; border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+  padding:6px; min-width:180px; z-index:20;
+}
+.submenu a { display:block; padding:8px 10px; color:#0a66c2; }
+.submenu a:hover { background:#f3f8ff; }
+.menu-group:hover .submenu { display:block; }
+
+/* 可选：让滚动更顺滑 */
+html { scroll-behavior:smooth; }
+
+
+
+/* --- Publications --- */
+.pub-list { counter-reset: pubs; list-style: none; padding-left: 0; }
+.pub-list li {
+  counter-increment: pubs;
+  margin: 10px 0 14px;
+  padding-left: 32px;
+  position: relative;
+}
+.pub-list li::before {
+  content: "[" counter(pubs) "]";
+  position: absolute;
+  left: 0; top: 0;
+  color: #888;
+}
+.pub-title { font-weight: 600; }
+.pub-authors { color: #444; }
+.pub-venue { margin-left: 6px; }
+.pub-year { margin-left: 6px; }
+.pub-id, .pub-pages { margin-left: 6px; color: #555; }
+.pub-link { margin-left: 8px; text-decoration: none; color: #0a66c2; }
+.pub-link:hover { text-decoration: underline; }
+.badge {
+  display: inline-block; font-size: 12px; padding: 2px 6px; border-radius: 6px;
+  background: #eef6ff; color: #0a66c2;
+}
+.badge.light { background: #f3f4f6; color: #374151; }
+
+/* --- Contact --- */
+.contact-card {
+  border: 1px solid #eee; border-radius: 12px; padding: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+.contact-name { margin: 0 0 4px; }
+.contact-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+.btn {
+  display: inline-block; padding: 8px 14px; border-radius: 8px;
+  background: #0a66c2; color: #fff; text-decoration: none; border: 1px solid #0a66c2;
+}
+.btn:hover { background: #0959a8; }
+.btn.outline {
+  background: #fff; color: #0a66c2; border-color: #cfe3ff;
+}
+.btn.outline:hover { background: #eef6ff; }
+
+.contact-form {
+  margin-top: 14px; display: grid; gap: 8px;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+}
+.contact-form button { width: fit-content; }
+
+
+
+/* --- Funding --- */
+.funding-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;   /* 减小内边距 */
+  background: #fff;
+  line-height: 1.4;    /* 控制行距更紧凑 */
+}
+
+
+/* --- Collaboration Partners (simple list) --- */
+.partners-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.partners-list li {
+  background: #fff;
+  border: 1px solid #eee;
+  border-left: 4px solid #9ec5ff;    /* 左侧小色带，低调但有层次 */
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+.partner-name {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.partner-loc {
+  display: block;
+  color: #555;
+  font-size: 14px;
+}
+.partners-list li { box-shadow: none; }
+
+
+/* Modules 按钮：空心绿色 + 加粗 */
+.nav a.nav-cta{
+  font-weight: 700;                 /* 加粗 */
+  background: transparent;
+  border: 1px solid #bfe3df;        /* 外框浅绿 */
+  color: #0f766e;                   /* 文字深绿 */
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.nav a.nav-cta:hover{
+  background: #eefaf8;              /* hover 背景淡绿 */
+  border-color: #a9d9d4;           
+}
+
+.nav a.nav-cta:focus-visible{
+  outline: 3px solid #b3e5de;       /* 可访问性高亮 */
+  outline-offset: 2px;
+}
+
+.nav a.nav-cta.is-active{
+  background: #0d9488;              /* 激活时深绿实心 */
+  color:#fff;
+  border-color: #0d9488;
+}
+
+
+/* Funding：靠左 + 三行竖排 + 紧凑 */
+#funding .funding-list{ display:block; margin:0; }
+
+.funding-card{
+  display:block;
+  width: min(100%, 420px);   /* 控制宽度，不铺满整行 */
+  border:1px solid #ddd;
+  border-radius:6px;
+  padding:8px 12px;
+  background:#fff;
+  line-height:1.45;
+}
+
+.funding-agency{ margin:0 0 4px; font-size:16px; font-weight:700; }
+
+.funding-meta{ list-style:none; padding:0; margin:0; }
+.funding-meta li{ display:block; margin:2px 0; }  /* 每条单独一行 */
+
+
+
+/* --- Partners：三列小卡片（响应式） --- */
+#partners .partners-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 大屏 3 列 */
+  gap: 12px;                                        /* 卡片间距 */
+}
+
+#partners .partners-list li{
+  /* 覆盖之前的“窄宽度”规则 */
+  width: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  line-height: 1.4;
+  display: flex;                /* 让标题/地点垂直排列且卡片等高 */
+  flex-direction: column;
+  justify-content: center;
+  min-height: 72px;             /* 视觉更齐 */
+}
+
+#partners .partner-name{
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 2px;
+}
+#partners .partner-loc{
+  color: #555;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* 响应式断点：平板 2 列，手机 1 列 */
+@media (max-width: 1024px){
+  #partners .partners-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px){
+  #partners .partners-list{ grid-template-columns: 1fr; }
+}
+
+
+/* --- Funding：更小号、更紧凑的小卡片 --- */
+#funding .funding-list{
+  display: block;          /* 靠左纵排 */
+  margin: 0;
+}
+
+#funding .funding-card{
+  display: block;
+  width: min(100%, var(--funding-max, 340px)); /* 卡片更窄：改 320–360px 均可 */
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 6px 10px;       /* 内边距更薄 */
+  background: #fff;
+  line-height: 1.35;       /* 行距更紧 */
+}
+
+#funding .funding-agency{
+  margin: 0 0 2px;
+  font-size: 15px;         /* 标题更小（原 16/18） */
+  font-weight: 700;
+}
+
+#funding .funding-meta{
+  list-style: none;
+  padding: 0; margin: 0;
+  font-size: 13px;         /* 正文更小 */
+}
+#funding .funding-meta li{ margin: 1px 0; }
+#funding .funding-meta strong{ font-weight: 600; }
+
+
+/* 统一卡片网格参数 */
+:root{
+  --card-cols: 3;          /* 大屏 3 列 */
+  --card-gap: 12px;
+}
+
+/* ---- Partners：用统一变量（你之前可能已有） ---- */
+#partners .partners-list{
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols), minmax(0,1fr));
+  gap: var(--card-gap);
+  list-style: none; margin:0; padding:0;
+}
+#partners .partners-list li{
+  border:1px solid #ddd; border-radius:8px; padding:10px 12px;
+  background:#fff; line-height:1.4; display:flex; flex-direction:column; justify-content:center;
+}
+
+/* ---- Funding：改成同样的 3 列网格（关键） ---- */
+#funding .funding-list{
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols), minmax(0,1fr));
+  gap: var(--card-gap);
+  margin:0; padding:0;           /* 不要额外外边距 */
+}
+
+#funding .funding-card{
+  /* 让它占 1 列，宽度与 partner 卡片完全一致 */
+  grid-column: span 1;
+  width:auto;                     /* 去掉之前的 max-width/min() 等收缩规则 */
+  border:1px solid #e5e7eb;
+  border-radius:8px;
+  padding:8px 12px;
+  background:#fff;
+  line-height:1.35;
+}
+
+#funding .funding-agency{ margin:0 0 2px; font-size:15px; font-weight:700; }
+#funding .funding-meta{ list-style:none; margin:0; padding:0; font-size:13px; }
+#funding .funding-meta li{ margin:1px 0; }
+
+/* 响应式：平板 2 列、手机 1 列（Funding 和 Partners 同步变化） */
+@media (max-width:1024px){
+  :root{ --card-cols: 2; }
+}
+@media (max-width:640px){
+  :root{ --card-cols: 1; }
+}
+
+
+
+/* 小号标题 */
+.small-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 紧凑版卡片 */
+.contact-card.compact {
+  font-size: 0.9rem;       /* 整体字体缩小 */
+  padding: 0.75rem 1rem;   /* 内边距缩小 */
+  margin: 0.5rem 0;        /* 上下留白缩小 */
+}
+
+/* 姓名 */
+.contact-name strong {
+  font-size: 1rem;
+}
+
+/* 按钮小一点 */
+.small-btn {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+}
+
+

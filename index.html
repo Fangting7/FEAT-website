@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FEAT: Vehicle Management for Efficient and Sustainable Electric Micromobility Systems</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 页头：项目名 -->
+<header class="container">
+  <h1 class="title">
+    FEAT: Vehicle Management for Efficient and Sustainable Electric Micromobility Systems
+  </h1>
+  <nav class="nav">
+    <a href="#about">About</a>
+    <a href="#participants">Participants</a>
+    <a href="#funding">Funding</a>
+    <a href="#partners">Collaboration Partners</a>
+
+    <!-- 分组下拉：Modules -->
+    <div class="menu-group">
+      <!--<a href="#system" class="menu-toggle">Modules</a>-->
+      <a href="#system" class="nav-cta">Modules</a>
+
+      <div class="submenu">
+        <a href="#demand">Demand</a>
+        <a href="#routing">Routing</a>
+        <a href="#charging">Charging</a>
+      </div>
+    </div>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+
+<!-- Hero Image -->
+<section id="hero" class="hero">
+  <img src="hero.png" alt="Micromobility fleet in a city" />
+</section>
+
+  <!-- 项目简介 -->
+  <section id="about" class="container">
+    <h2>Project Overview</h2>
+    <p>
+      The FEAT project aims to develop efficient and sustainable vehicle management strategies for
+      loan-based electric micromobility systems (EmmS). The goal is to optimize the energy
+      consumption and service level of EmmS fleets by taking into account dynamic energy grid loads,
+      stochastic travel demands, battery discharge in idle mode, and coordination with other modes
+      of transport. The approach is to use advanced machine learning models and leading-edge routing
+      algorithms to enable decision-making on where, when, and how to charge batteries, move
+      vehicles, and swap batteries. The results have great potential to solve the current chaos in
+      cities flooded by e-bikes/e-scooters, and realize a much more accessible, energy-efficient,
+      and complementary operation of EmmS.
+    </p>
+  </section>
+
+  <!-- Participants -->
+  <section id="participants" class="container">
+    <h2>Participants</h2>
+    <ul class="people">
+      <li>Jiaming Wu (PI)</li>
+      <li>Fangting Zhou (developer)</li>
+      <!-- 之后有人加入就继续在这里加 <li>名字</li> -->
+    </ul>
+  </section>
+
+<!-- Funding -->
+<section id="funding" class="container">
+  <h2 class="section-title">Funding</h2>
+  <div class="funding-list">
+    <article class="funding-card">
+      <h4 class="funding-agency">Swedish Energy Agency</h4>
+      <ul class="funding-meta">
+        <li><strong>Project ID:</strong> P2022-00404</li>
+        <li><strong>Period:</strong> 2022–2024</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+
+
+<!-- Collaboration Partners -->
+<section id="partners" class="container">
+  <h2 class="section-title">Collaboration Partners</h2>
+
+  <ul class="partners-list">
+    <li>
+      <span class="partner-name">City of Gothenburg</span>
+      <span class="partner-loc">Gothenburg, Sweden</span>
+    </li>
+    <li>
+      <span class="partner-name">Vehicle and Traffic Safety Center at Chalmers (SAFER)</span>
+      <span class="partner-loc">Gothenburg, Sweden</span>
+    </li>
+    <li>
+      <span class="partner-name">Västtrafik (West traffic)</span>
+      <span class="partner-loc">Gothenburg, Sweden</span>
+    </li>
+    <li>
+      <span class="partner-name">Swedish Electromobility Centre</span>
+      <span class="partner-loc">Sweden</span>
+    </li>
+    <li>
+      <span class="partner-name">Voi Technology</span>
+      <span class="partner-loc">Stockholm, Sweden</span>
+    </li>
+  </ul>
+</section>
+
+
+
+<!-- 展示区：Relationship -->
+<section id="system" class="container">
+  <h2 class="section-title">How Demand, Routing, and Charging Fit Together</h2>
+  <p class="desc">
+    Demand forecasting drives routing; routing informs charging decisions; charging updates SoC & availability,
+    which feed back to routing and future demand.
+  </p>
+
+  <svg viewBox="0 0 1080 360" class="system-diagram" role="img" aria-label="System overview">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#6A8FD7"></path>
+      </marker>
+      <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#9aa3ad"></path>
+      </marker>
+     
+      <marker id="arrowSm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#6A8FD7" />
+      </marker>
+      <marker id="arrowGraySm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#9aa3ad" />
+      </marker>
+
+    </defs>
+
+    <!-- Nodes -->
+    <a href="#demand">
+      <g class="node" transform="translate(70,150)">
+        <rect rx="16" ry="16" width="240" height="96" class="node-demand"></rect>
+        <text x="120" y="38" text-anchor="middle" class="node-title">Demand</text>
+        <text x="120" y="64" text-anchor="middle" class="node-sub">STAN OD forecast</text>
+      </g>
+    </a>
+
+    <a href="#routing">
+      <g class="node" transform="translate(420,150)">
+        <rect rx="16" ry="16" width="240" height="96" class="node-routing"></rect>
+        <text x="120" y="38" text-anchor="middle" class="node-title">Routing</text>
+        <text x="120" y="64" text-anchor="middle" class="node-sub">Dispatch & rebalancing</text>
+      </g>
+    </a>
+
+    <a href="#charging">
+      <g class="node" transform="translate(770,150)">
+        <rect rx="16" ry="16" width="240" height="96" class="node-charging"></rect>
+        <text x="120" y="38" text-anchor="middle" class="node-title">Charging</text>
+        <text x="120" y="64" text-anchor="middle" class="node-sub">Grid-aware scheduling</text>
+      </g>
+    </a>
+
+    <!-- Forward edges (straight) -->
+    <path d="M310,198 L420,198" class="edge" marker-end="url(#arrowSm)"></path>
+    <text x="315" y="184" class="edge-label">OD + availability</text>
+
+    <path d="M660,198 L770,198" class="edge" marker-end="url(#arrowSm)"></path>
+    <text x="655" y="184" class="edge-label">Assignments + SoC</text>
+
+    <!-- Feedback arcs (curves; labels are horizontal, not rotated) -->
+    <path d="M870,148 C720,60 360,60 210,148" class="edge gray dash" marker-end="url(#arrowGraySm)"></path>
+    <text x="450" y="72" class="edge-label gray">Service level → next-step demand</text>
+
+    <path d="M870,248 C730,290 680,290 540,248" class="edge gray" marker-end="url(#arrowGraySm)"></path>
+    <text x="640" y="298" class="edge-label gray">Updated SoC & capacity</text>
+  </svg>
+</section>
+
+
+
+<!-- 展示区 1：Demand -->
+<section id="demand" class="container">
+  <!-- ① 标题 -->
+  <h3 class="module-title">Demand</h3>
+
+  <!-- ② 简要描述（精炼版） -->
+  <p class="desc">
+    We build a two-stage framework for fleet availability under stochastic demand and energy constraints:
+    (1) a SpatioTemporalAttentionNet (STAN) to predict trip O–D, and
+    (2) a Monte Carlo-based matching across space–time–SoC. Using Gothenburg data,
+    we observe an average unavailability rate of 6.71% (≈2× the 20% SoC benchmark), highlighting
+    the need to incorporate battery levels into management.
+  </p>
+
+  <!-- 如果你想放原始长描述，可把下面的 details 打开使用
+  <details class="desc-long">
+    <summary>Read more</summary>
+    <p>We propose a two-stage method for fleet availability analysis and prediction, considering stochastic demand and a new energy perspective. First, we developed a SpatioTemporalAttentionNet (STAN) model to predict trip OD. Second, we propose a Monte Carlo-based algorithm to match demand with existing e-scooters across spatiotemporal and energy dimensions. We conduct case studies using real-world data from Gothenburg, Sweden. The results indicate an average unavailability rate of 6.71%, nearly doubling that of the benchmark group, which uses a 20% SoC threshold for determining availability. This rate is significant considering the large fleet size and highlights the need to incorporate battery levels into fleet management.</p>
+  </details>
+  -->
+
+  <!-- ③ 固定地图示意（Demand 分区） -->
+  <figure class="map-card">
+    <!-- 如果你有高清大图，可把 a 的 href 指向高清文件，点击可新标签查看 -->
+    <a href="demand_zones.jpg" target="_blank" rel="noopener">
+      <img src="demand_zones.png"
+           alt="Demand zonal partition over the study area (e-bike/e-scooter demand zones)"
+           loading="lazy" />
+    </a>
+    <figcaption class="caption">
+      Demand zonal partition for the study area.
+    </figcaption>
+  </figure>
+
+
+  <!-- ③ 可视化小标题 + 一句话指示 -->
+  <div class="viz-header">
+    <h4 class="viz-title">Visualization</h4>
+    <p class="subtle">Click a button below to display a figure. Click the same button again to hide it.</p>
+  </div>
+
+  <!-- ④ 按钮 + 图片查看器，支持标题/说明 -->
+  <div class="btn-group">
+    <button class="galleryBtn" data-group="demand" data-img="demandfig1.jpg"
+            data-caption="Fig 1. The spatial distribution of average e-scooter unavailability based on demand.">
+      Average unavailability based on demand
+    </button>
+    <button class="galleryBtn" data-group="demand" data-img="demandfig2.jpg"
+            data-caption="Fig 2. The spatial distribution of average e-scooter unavailability based on criterion SoC<20%.">
+      Average unavailability with SoC<20%
+    </button>
+  </div>
+
+  <!-- figure + caption（新增了说明文字区域） -->
+  <figure id="view-demand" class="viewer hidden">
+    <img src="" alt="Demand figure" />
+    <figcaption id="caption-demand" class="caption"></figcaption>
+  </figure>
+</section>
+
+
+
+<!-- 展示区 2：Routing -->
+<section id="routing" class="container">
+  <!-- ① 标题 -->
+  <h3 class="module-title">Routing</h3>
+
+  <!-- ② 简要描述（精炼版） -->
+  <p class="desc">
+    We integrate predicted O–D and battery state-of-charge (SoC) into a city-scale routing and
+    rebalancing framework. The objective is to minimize unmet demand and repositioning costs while
+    respecting charger availability and vehicle range constraints. The framework supports dispatch,
+    relocation, and optional battery swap logistics.
+  </p>
+
+  <!-- ③ 固定示意图（可改为你的路网或车辆流向图） -->
+  <figure class="map-card">
+      <img src="Rebalancing1.png"
+           alt="City routing network and rebalancing corridors"
+           loading="lazy" />
+    </a>
+    <figcaption class="caption">
+      Routing network and battery swapping.
+    </figcaption>
+  </figure>
+
+  <!-- ④ 可视化小标题 + 一句话指示 -->
+  <div class="viz-header">
+    <h4 class="viz-title">Visualization</h4>
+    <p class="subtle">Click a button below to display a figure. Click the same button again to hide it.</p>
+  </div>
+
+  <!-- ⑤ 按钮 + 图片查看器 -->
+  <div class="btn-group">
+    <button class="galleryBtn" data-group="routing" data-img="routing0.01.png"
+            data-caption="Fig 1. Vehicle routing for battery swapping">
+      Routing with SoC<1%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.02.png"
+            data-caption="Fig 2. Vehicle routing for battery swapping">
+      Routing with SoC<2%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.03.png"
+            data-caption="Fig 3. Vehicle routing for battery swapping">
+      Routing with SoC<3%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.04.png"
+            data-caption="Fig 4. Vehicle routing for battery swapping">
+      Routing with SoC<4%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.05.png"
+            data-caption="Fig 5. Vehicle routing for battery swapping">
+      Routing with SoC<5%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.06.png"
+            data-caption="Fig 6. Vehicle routing for battery swapping">
+      Routing with SoC<6%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.07.png"
+            data-caption="Fig 7. Vehicle routing for battery swapping">
+      Routing with SoC<7%
+    </button>
+    <button class="galleryBtn" data-group="routing" data-img="routing0.08.png"
+            data-caption="Fig 8. Vehicle routing for battery swapping">
+      Routing with SoC<8%
+    </button>
+  </div>
+
+  <figure id="view-routing" class="viewer hidden">
+    <img src="" alt="Routing figure" />
+    <figcaption id="caption-routing" class="caption"></figcaption>
+  </figure>
+</section>
+
+
+
+  <!-- 展示区 3：Charging -->
+<section id="charging" class="container">
+  <!-- ① 标题 -->
+  <h3 class="module-title">Charging</h3>
+
+  <!-- ② 简要描述（精炼版） -->
+  <p class="desc">
+    We design grid-aware charging and battery swap scheduling that coordinates with routing
+    decisions. The scheduler accounts for time-varying electricity prices, charger capacity,
+    queueing, and SoC degradation, deciding when/where/how to charge or swap for each vehicle.
+  </p>
+
+  <!-- ③ 固定示意图（充电站分布 / 站点能力） -->
+  <figure class="map-card">
+    <a href="charging_sites.jpg" target="_blank" rel="noopener">
+      <img src="charging_scheduling.png"
+           alt="Operational flow of charging bays, charged/current battery stock over a day, and truck deployment for field replenishment."
+         loading="lazy" />
+    </a>
+    <figcaption class="caption">
+      Daily battery charging scheduling overview.
+    </figcaption>
+  </figure>
+
+  <!-- ④ 可视化小标题 + 一句话指示 -->
+  <div class="viz-header">
+    <h4 class="viz-title">Visualization</h4>
+    <p class="subtle">Click a button below to display a figure. Click the same button again to hide it.</p>
+  </div>
+
+  <!-- ⑤ 按钮 + 图片查看器 -->
+  <div class="btn-group">
+    <button class="galleryBtn" data-group="charging" data-img="Chargingfig1.jpg"
+            data-caption="Fig 1. E-scooter battery charging scheduling">
+      Plan 1 with 50 batteries and 25 ports
+    </button>
+    <button class="galleryBtn" data-group="charging" data-img="Chargingfig2.jpg"
+            data-caption="Fig 2. E-scooter battery charging scheduling">
+      Plan 2 with 50 batteries and 25 ports
+    </button>
+    <button class="galleryBtn" data-group="charging" data-img="Chargingfig3.jpg"
+            data-caption="Fig 3. E-scooter battery charging scheduling">
+      Plan 3 with 50 batteries and 25 ports
+    </button>
+    <button class="galleryBtn" data-group="charging" data-img="Chargingfig4.jpg"
+            data-caption="Fig 4. E-scooter battery charging scheduling">
+      Plan with 100 batteries and 50 ports
+    </button>
+  </div>
+
+  <figure id="view-charging" class="viewer hidden">
+    <img src="" alt="Charging figure" />
+    <figcaption id="caption-charging" class="caption"></figcaption>
+  </figure>
+</section>
+
+
+<!-- Publications -->
+<section id="publications" class="container">
+  <h2 class="section-title">Publications</h2>
+
+  <ol class="pub-list">
+    <li itemscope itemtype="https://schema.org/ScholarlyArticle">
+      <span class="pub-title" itemprop="name">
+        Fleet availability analysis and prediction for shared e-scooters: An energy perspective
+      </span>.
+      <span class="pub-authors" itemprop="author">Zhao, J.; Wu, J.; Fotedar, S.; Li, Z.; Liu, P.</span>
+      <span class="pub-venue badge">Transportation Research Part D</span>
+      <span class="pub-year badge light">2024</span>
+      <span class="pub-pages">136, 104425</span>
+      <!-- 若有 DOI 或链接，取消下一行注释并替换链接 -->
+      <!-- <a class="pub-link" href="https://doi.org/xxx" target="_blank" rel="noopener">DOI</a> -->
+    </li>
+
+    <li itemscope itemtype="https://schema.org/ScholarlyArticle">
+      <span class="pub-title" itemprop="name">
+        The large-scale charging scheduling problem for fleet batteries: Lagrangian decomposition with time-block reformulations
+      </span>.
+      <span class="pub-authors" itemprop="author">Fotedar, S.; Wu, J.; Kulcsar, B.; Jörnsten, R.</span>
+      <span class="pub-venue badge">arXiv preprint</span>
+      <span class="pub-year badge light">2025</span>
+      <span class="pub-id">arXiv:2505.07047</span>
+      <!-- <a class="pub-link" href="https://arxiv.org/abs/2505.07047" target="_blank" rel="noopener">PDF</a> -->
+    </li>
+  </ol>
+</section>
+
+
+<!-- Contact -->
+<section id="contact" class="container">
+  <h2 class="section-title small-title">Contact</h2> <!-- 给标题加一个小号样式 -->
+
+  <div class="contact-card compact"> <!-- 给 contact-card 加 compact -->
+    <div class="contact-main">
+      <p class="contact-name"><strong>Fangting Zhou</strong></p>
+      <p class="contact-affiliation">
+        Architecture and Civil Engineering, Chalmers University of Technology
+      </p>
+      <p class="contact-email">
+        Email:
+        <a href="mailto:fangting@chalmers.se">fangting@chalmers.se</a>
+      </p>
+      <div class="contact-actions">
+        <a class="btn small-btn" href="mailto:fangting@chalmers.se">Email me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <footer class="container footer">
+    <p>© FEAT Project</p>
+    <p class="hint">
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
